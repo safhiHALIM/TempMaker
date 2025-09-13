@@ -1,0 +1,189 @@
+:root {
+  --primary: #0a0c65;
+  --secondary: #167234;
+  --accent: #c0c0c0;
+  --text: #ffff6c;
+  --muted: #000000;
+  --bg: #808080;
+  --surface: #ffffff;
+  --border: #e5e7eb;
+  --radius: 20px;
+  --hover-translate: -1px;
+  --hover-shadow: 0 8px 24px rgba(0,0,0,0.08);
+  --transition: .2s;
+
+  /* spacing + container */
+  --space-1: .25rem;
+  --space-2: .5rem;
+  --space-3: .75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --container-max: 1200px;
+}
+
+/* Reset & base */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+  color: var(--text);
+  background: var(--bg);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+img, svg { display: block; max-width: 100%; height: auto; }
+
+/* Typography */
+h1 { font-size: clamp(2rem, 5vw, 3.2rem); line-height: 1.15; margin: 0 0 .6rem; letter-spacing: -0.02em; }
+h2 { font-size: clamp(1.6rem, 3.5vw, 2.2rem); line-height: 1.2; margin: 0 0 .75rem; letter-spacing: -0.01em; }
+h3 { font-size: clamp(1.15rem, 2vw, 1.35rem); line-height: 1.3; margin: .5rem 0; }
+p { margin: 0 0 1rem; color: var(--muted); }
+
+/* Links & buttons */
+a { color: var(--primary); text-decoration: none; }
+a:hover { color: var(--accent); }
+:focus-visible { outline: 3px solid var(--primary); outline-offset: 3px; border-radius: 6px; }
+
+.btn {
+  display: inline-block;
+  padding: .8rem 1.25rem;
+  border-radius: 12px;
+  font-weight: 700;
+  background: var(--primary);
+  color: #fff;
+  border: 1px solid transparent;
+  transition: transform var(--transition) ease, box-shadow var(--transition) ease, background var(--transition) ease, color var(--transition) ease;
+  will-change: transform, box-shadow;
+}
+.btn:hover { transform: translateY(var(--hover-translate)); box-shadow: var(--hover-shadow); }
+.btn:active { transform: translateY(0); filter: brightness(.98); }
+.btn-outline { background: transparent; color: var(--primary); border-color: var(--primary); }
+.btn-outline:hover { background: color-mix(in srgb, var(--primary) 10%, transparent); }
+.btn-secondary { background: var(--secondary); }
+
+.container {
+  max-width: min(var(--container-max), 92vw);
+  margin: 0 auto;
+  padding-inline: clamp(16px, 3vw, 32px);
+}
+section { padding-block: clamp(2rem, 6vw, 5rem); }
+
+/* Navbar */
+.navbar {
+  position: sticky; top: 0; z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: 14px;
+  background: color-mix(in srgb, var(--bg) 92%, transparent);
+  backdrop-filter: saturate(140%) blur(6px);
+  border-bottom: 1px solid var(--border);
+}
+.navbar .brand { font-weight: 800; font-size: 1.06rem; display: inline-flex; gap: 10px; align-items: center; color: var(--text); }
+.navbar nav { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+.navbar nav a { color: var(--muted); padding: 8px 10px; border-radius: 10px; }
+.navbar nav a:hover, .navbar nav a:focus-visible { background: color-mix(in srgb, var(--primary) 10%, transparent); color: var(--text); }
+
+@media (max-width: 640px) {
+  .navbar { gap: 10px; }
+  .navbar nav a { padding: 6px 8px; }
+}
+
+/* Hero */
+.hero {
+  padding: clamp(3rem, 8vw, 6rem) 0;
+  background-size: cover;
+  background-position: center;
+  text-align: center;
+  position: relative;
+  isolation: isolate;
+}
+.hero::before {
+  content: "";
+  position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--bg) 70%, transparent), transparent 40%, color-mix(in srgb, var(--bg) 85%, transparent));
+}
+.hero h1 { margin: 0 0 12px; }
+.hero p { color: var(--muted); max-width: 760px; margin: 0 auto 24px; }
+
+/* Grid utilities */
+.grid { display: grid; gap: clamp(16px, 3vw, 24px); }
+.grid-3 { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.grid-4 { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+
+/* Cards */
+.card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: clamp(16px, 2.5vw, 24px);
+  background: var(--surface);
+  box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+  transition: transform var(--transition) ease, box-shadow var(--transition) ease, border-color var(--transition) ease;
+}
+.card:hover { transform: translateY(var(--hover-translate)); box-shadow: var(--hover-shadow); border-color: color-mix(in srgb, var(--primary) 20%, var(--border)); }
+.card h3 { margin-top: 0; color: var(--text); }
+
+/* Pricing helpers */
+.price { font-size: clamp(1.4rem, 4vw, 2rem); font-weight: 800; color: var(--text); margin-bottom: .25rem; }
+
+/* Forms */
+.contact-form {
+  max-width: 760px;
+  margin: 0 auto;
+  display: grid;
+  gap: 14px;
+}
+.input, input[type="text"], input[type="email"], textarea, select {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: #fff;
+  color: var(--text);
+  outline: none;
+  transition: border-color var(--transition) ease, box-shadow var(--transition) ease;
+}
+.input:focus, input[type="text"]:focus, input[type="email"]:focus, textarea:focus, select:focus {
+  border-color: color-mix(in srgb, var(--primary) 60%, var(--border));
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--primary) 18%, transparent);
+}
+textarea { min-height: 120px; resize: vertical; }
+label { font-weight: 600; color: var(--text); }
+
+/* Footer */
+.footer {
+  margin-top: 40px;
+  padding: 24px 0;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  text-align: center;
+}
+
+/* Accessibility helpers */
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); border: 0;
+}
+
+/* Motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}
+
+/* Dark mode (auto) */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0b0f17;
+    --surface: #111827;
+    --text: #f3f4f6;
+    --muted: #9ca3af;
+    --border: #1f2937;
+  }
+  .navbar { background: color-mix(in srgb, var(--bg) 90%, transparent); }
+  .btn-outline { color: var(--primary); border-color: color-mix(in srgb, var(--primary) 70%, var(--border)); }
+  .input, input[type="text"], input[type="email"], textarea, select { background: #0e1623; border-color: var(--border); color: var(--text); }
+  .card { background: #0e1623; border-color: var(--border); box-shadow: 0 1px 2px rgba(0,0,0,.4); }
+}

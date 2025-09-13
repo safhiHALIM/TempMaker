@@ -1,0 +1,18 @@
+<section id="contact" class="container">
+  <h2>{form_title}</h2>
+  <form class="contact-form" method="post" action="{form_action}">
+    <div>
+      <label for="name">Nom</label>
+      <input id="name" name="name" type="text" placeholder="{form_placeholder_name}" required>
+    </div>
+    <div>
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" placeholder="{form_placeholder_email}" required>
+    </div>
+    <div>
+      <label for="message">Message</label>
+      <textarea id="message" name="message" placeholder="{form_placeholder_message}"></textarea>
+    </div>
+    <button class="btn" type="submit">{form_submit_text}</button>
+  </form>
+</section>

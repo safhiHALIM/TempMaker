@@ -1,0 +1,71 @@
+:root {
+  --primary: #3498db;
+  --text: #1a1a1a;
+  --muted: #6b7280;
+  --bg: #ffffff;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  line-height: 1.6;
+}
+
+a { color: var(--primary); text-decoration: none; }
+.btn {
+  display: inline-block;
+  padding: 0.75rem 1.25rem;
+  border-radius: 8px;
+  font-weight: 600;
+  background: var(--primary);
+  color: #fff;
+}
+.container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+
+/* Navbar */
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 0;
+  border-bottom: 1px solid #eee;
+}
+.navbar .brand { font-weight: 700; font-size: 1.1rem; }
+.navbar nav a { margin-left: 16px; color: var(--muted); }
+
+/* Hero */
+.hero {
+  padding: 80px 0;
+  background-size: cover;
+  background-position: center;
+  text-align: center;
+}
+.hero h1 { font-size: 2.5rem; margin: 0 0 12px; }
+.hero p { color: var(--muted); max-width: 720px; margin: 0 auto 24px; }
+
+/* Grid utilities */
+.grid { display: grid; gap: 20px; }
+.grid-3 { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.grid-4 { grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
+
+/* Cards */
+.card {
+  border: 1px solid #eee;
+  border-radius: 12px;
+  padding: 20px;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.02);
+}
+.card h3 { margin-top: 0; }
+
+/* Footer */
+.footer {
+  margin-top: 40px;
+  padding: 24px 0;
+  border-top: 1px solid #eee;
+  color: var(--muted);
+  text-align: center;
+}
